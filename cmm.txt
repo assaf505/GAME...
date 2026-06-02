@@ -1,0 +1,390 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* نجوم متحركة */
+.stars-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+                radial-gradient(3px 3px at 80px 150px, #ffd700, rgba(0,0,0,0));
+    background-size: 100px 100px, 180px 180px;
+    background-repeat: repeat;
+    opacity: 0.3;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.game-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.game-container {
+    background: linear-gradient(135deg, #fff9e6 0%, #ffe6b3 100%);
+    border-radius: 80px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8);
+    border: 5px solid #ffcc00;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* شخصية كرتونية */
+.character {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.character-animation {
+    font-size: 70px;
+    animation: bounce 1s ease infinite;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.character-animation:hover {
+    transform: scale(1.2);
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.speech-bubble {
+    background: white;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ff6b6b;
+    position: relative;
+    box-shadow: 0 5px 0 #ddd;
+    animation: fadeIn 0.5s;
+}
+
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border: 10px solid transparent;
+    border-right-color: white;
+    border-left: 0;
+    margin-top: -10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* الهيدر */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.score-box, .level-box {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 0 #4a3b6e;
+}
+
+.star-icon, .level-icon {
+    font-size: 1.8rem;
+}
+
+/* بطاقة السؤال */
+.question-card {
+    background: white;
+    border-radius: 60px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 10px 0 #ffcc80;
+    margin-bottom: 20px;
+}
+
+.question-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+    animation: rotate 2s infinite;
+}
+
+@keyframes rotate {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+#question-text {
+    font-size: 1.6rem;
+    color: #2c3e66;
+    margin-bottom: 20px;
+    background: #f0f4ff;
+    padding: 15px;
+    border-radius: 50px;
+    display: inline-block;
+    width: 100%;
+}
+
+.question-image {
+    font-size: 80px;
+    margin: 15px 0;
+    text-align: center;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* الخيارات */
+.options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.option-btn {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    border: 3px solid #ff9a56;
+    border-radius: 60px;
+    padding: 15px 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #5a3e1b;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn::before {
+    content: '✨';
+    margin-right: 10px;
+    opacity: 0.7;
+}
+
+.option-btn:hover:not(:disabled) {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #ffe6b3, #ffaa66);
+}
+
+.option-btn:active {
+    transform: scale(0.95);
+}
+
+.option-btn.correct-temp {
+    background: linear-gradient(135deg, #a8e6cf, #3b8d5e);
+    border-color: #2e7d32;
+    color: white;
+}
+
+.option-btn.correct-temp::before {
+    content: '✅';
+}
+
+.option-btn.wrong-temp {
+    background: linear-gradient(135deg, #ffb3ba, #c62828);
+    border-color: #8b0000;
+    color: white;
+    text-decoration: line-through;
+}
+
+.option-btn.wrong-temp::before {
+    content: '❌';
+}
+
+.option-btn:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+/* التغذية الراجعة */
+.feedback {
+    font-size: 1.4rem;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 50px;
+    font-weight: bold;
+    animation: slideIn 0.4s;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* زر التالي */
+.next-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    border-radius: 60px;
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 0 #b83b0e;
+}
+
+.next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #b83b0e;
+}
+
+.next-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #b83b0e;
+}
+
+.btn-emoji {
+    font-size: 1.5rem;
+}
+
+/* النتيجة النهائية */
+.result {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ffd89b, #c7e9fb);
+    padding: 25px;
+    border-radius: 50px;
+    text-align: center;
+    animation: confetti 1s;
+}
+
+@keyframes confetti {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#restart-btn {
+    background: linear-gradient(135deg, #ff8c42, #d65c00);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+#restart-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* تذييل بالحيوانات */
+.footer-mascots {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer-mascots span {
+    cursor: pointer;
+    transition: all 0.3s;
+    animation: wave 2s infinite;
+    animation-delay: calc(var(--i, 0) * 0.2s);
+}
+
+.footer-mascots span:hover {
+    transform: scale(1.3);
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+/* responsive */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 20px;
+    }
+    
+    #question-text {
+        font-size: 1.2rem;
+    }
+    
+    .option-btn {
+        font-size: 1rem;
+        padding: 12px 8px;
+    }
+    
+    .character-animation {
+        font-size: 50px;
+    }
+    
+    .speech-bubble {
+        font-size: 1rem;
+    }
+}

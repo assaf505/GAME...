@@ -1,0 +1,258 @@
+const questions = [
+    {
+        text: "ما هو لون التفاحة الناضجة؟ 🍎",
+        options: ["أخضر", "أزرق", "أحمر", "أصفر"],
+        correct: 2,
+        image: "🍎"
+    },
+    {
+        text: "كم عدد أرجل القطة؟ 🐱",
+        options: ["2", "4", "6", "8"],
+        correct: 1,
+        image: "🐱"
+    },
+    {
+        text: "أي شكل له 3 أضلاع؟",
+        options: ["مربع", "دائرة", "مستطيل", "مثلث"],
+        correct: 3,
+        image: "🔺"
+    },
+    {
+        text: "كم يساوي 5 + 3؟",
+        options: ["5", "6", "7", "8"],
+        correct: 3,
+        image: "🧮"
+    },
+    {
+        text: "أي حيوان يعطينا الحليب؟ 🐄",
+        options: ["دجاجة", "بقرة", "أسد", "فأر"],
+        correct: 1,
+        image: "🥛"
+    },
+    {
+        text: "ما هو عكس كلمة 'كبير'؟",
+        options: ["طويل", "صغير", "جميل", "سريع"],
+        correct: 1,
+        image: "📏"
+    },
+    {
+        text: "أي مما يلي يطير في السماء؟",
+        options: ["سمكة", "كلب", "طائرة ✈️", "حصان"],
+        correct: 2,
+        image: "✈️"
+    },
+    {
+        text: "كم عدد أيام الأسبوع؟",
+        options: ["5", "6", "7", "8"],
+        correct: 2,
+        image: "📅"
+    },
+    {
+        text: "ما اسم كوكبنا الذي نعيش عليه؟",
+        options: ["المريخ", "الزهرة", "المشتري", "الأرض 🌍"],
+        correct: 3,
+        image: "🌍"
+    },
+    {
+        text: "أي فاكهة تكون صفراء من الخارج ولها شكل هلال؟",
+        options: ["تفاح", "موز 🍌", "برتقال", "فراولة"],
+        correct: 1,
+        image: "🍌"
+    }
+];
+
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+
+const questionEl = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const feedbackEl = document.getElementById("feedback");
+const nextBtn = document.getElementById("next-btn");
+const scoreSpan = document.getElementById("score");
+const levelSpan = document.getElementById("level");
+const resultDiv = document.getElementById("result");
+const questionImage = document.getElementById("question-image");
+const characterSpeech = document.querySelector(".speech-bubble");
+
+// تغيير كلام الشخصية حسب الأداء
+function updateCharacterSpeech(message) {
+    characterSpeech.textContent = message;
+    characterSpeech.style.animation = "none";
+    setTimeout(() => {
+        characterSpeech.style.animation = "fadeIn 0.5s";
+    }, 10);
+}
+
+function loadQuestion() {
+    answered = false;
+    feedbackEl.innerHTML = "";
+    nextBtn.style.display = "none";
+    
+    const q = questions[currentIndex];
+    questionEl.textContent = q.text;
+    
+    // عرض الصورة
+    if (q.image) {
+        questionImage.innerHTML = `<span style="font-size: 90px; display: inline-block; animation: bounce 0.6s;">${q.image}</span>`;
+    } else {
+        questionImage.innerHTML = "❓";
+    }
+    
+    // تحديث مستوى السؤال
+    levelSpan.textContent = currentIndex + 1;
+    
+    // كلمات تشجيعية
+    const encouragements = [
+        "🤔 فكر جيداً يا بطل!", 
+        "💪 أنت قوي!", 
+        "🎯 ركز وستفوز!", 
+        "🌟 أنت عبقري صغير!"
+    ];
+    updateCharacterSpeech(encouragements[Math.floor(Math.random() * encouragements.length)]);
+    
+    // إعادة بناء الأزرار
+    optionsContainer.innerHTML = "";
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.classList.add("option-btn");
+        btn.addEventListener("click", () => checkAnswer(idx, btn));
+        optionsContainer.appendChild(btn);
+    });
+}
+
+function playSound(isCorrect) {
+    // تأثير صوتي بسيط باستخدام Web Audio API
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+    
+    if (isCorrect) {
+        oscillator.frequency.value = 880;
+        gainNode.gain.value = 0.2;
+        oscillator.type = "sine";
+        oscillator.start();
+        setTimeout(() => {
+            oscillator.stop();
+        }, 300);
+    } else {
+        oscillator.frequency.value = 440;
+        gainNode.gain.value = 0.15;
+        oscillator.type = "triangle";
+        oscillator.start();
+        setTimeout(() => {
+            oscillator.stop();
+        }, 250);
+    }
+}
+
+function checkAnswer(selectedIdx, btnElement) {
+    if (answered) return;
+    answered = true;
+    
+    const currentQ = questions[currentIndex];
+    const isCorrect = (selectedIdx === currentQ.correct);
+    
+    // تشغيل الصوت
+    playSound(isCorrect);
+    
+    if (isCorrect) {
+        score += 10;
+        scoreSpan.textContent = score;
+        feedbackEl.innerHTML = "🎉 ✅ إجابة صحيحة! +10 نقاط 🎉";
+        feedbackEl.style.color = "#2e7d32";
+        feedbackEl.style.background = "#e8f5e9";
+        updateCharacterSpeech("🎉 ممتاز! أنت رائع حقاً! 🎉");
+    } else {
+        feedbackEl.innerHTML = `😢 ❌ للأسف... الإجابة الصحيحة هي: ${currentQ.options[currentQ.correct]} 😢`;
+        feedbackEl.style.color = "#c62828";
+        feedbackEl.style.background = "#ffebee";
+        updateCharacterSpeech("😊 لا تقلق! جرب التالي وستتفوق 😊");
+    }
+    
+    // تلوين الأزرار
+    const allBtns = document.querySelectorAll(".option-btn");
+    allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === currentQ.correct) {
+            btn.classList.add("correct-temp");
+        }
+        if (idx === selectedIdx && idx !== currentQ.correct) {
+            btn.classList.add("wrong-temp");
+        }
+    });
+    
+    nextBtn.style.display = "inline-flex";
+}
+
+function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < questions.length) {
+        loadQuestion();
+    } else {
+        endGame();
+    }
+}
+
+function endGame() {
+    questionEl.textContent = "🏆 نهاية اللعبة 🏆";
+    questionImage.innerHTML = "🎉🎊🎈";
+    optionsContainer.innerHTML = "";
+    feedbackEl.innerHTML = "";
+    nextBtn.style.display = "none";
+    
+    let message = "";
+    let emoji = "";
+    
+    if (score === questions.length * 10) {
+        message = "🌟🌟🌟🌟🌟 درجة كاملة! أنت عبقري مذهل! 🌟🌟🌟🌟🌟";
+        emoji = "👑🏆⭐";
+        updateCharacterSpeech("واو! أنت البطل الأعظم!");
+    } else if (score >= 70) {
+        message = "🎖️ ممتاز جداً! أنت ذكي ومجتهد 🎖️";
+        emoji = "🏅🎉✨";
+        updateCharacterSpeech("رائع! أنت بطل حقيقي!");
+    } else if (score >= 50) {
+        message = "👍 عمل جيد! مع التدريب ستصبح أفضل 👍";
+        emoji = "📚⭐😊";
+        updateCharacterSpeech("جيد جداً! أعد اللعبة لتحصل على درجة كاملة!");
+    } else {
+        message = "💪 لا تيأس أبداً! أعد اللعبة وحاول مرة أخرى 💪";
+        emoji = "🌱⭐💪";
+        updateCharacterSpeech("لا مشكلة! العب مرة أخرى وستتحسن كثيراً!");
+    }
+    
+    resultDiv.innerHTML = `
+        <div style="font-size: 3rem; margin-bottom: 10px;">${emoji}</div>
+        <div style="font-size: 2rem; margin-bottom: 10px;">⭐ ${score} من ${questions.length * 10} نقطة ⭐</div>
+        <div style="font-size: 1.2rem; margin: 15px 0;">${message}</div>
+        <button id="restart-btn">🔄 العب من جديد 🔄</button>
+    `;
+    
+    const restartBtn = document.getElementById("restart-btn");
+    if (restartBtn) {
+        restartBtn.addEventListener("click", () => {
+            currentIndex = 0;
+            score = 0;
+            scoreSpan.textContent = "0";
+            resultDiv.innerHTML = "";
+            loadQuestion();
+            updateCharacterSpeech("أهلاً بك مرة أخرى! هيا نلعب! 🎮");
+        });
+    }
+}
+
+nextBtn.addEventListener("click", nextQuestion);
+
+// تشغيل الموسيقى الخفيفة (اختياري)
+function playBackgroundMusic() {
+    // ملاحظة: المتصفحات تمنع الصوت التلقائي، نتركها اختيارية
+    console.log("يمكن إضافة موسيقى خلفية اختيارية");
+}
+
+// بدء اللعبة
+loadQuestion();

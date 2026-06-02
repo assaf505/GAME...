@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎈 عالم الألغاز السحري للأطفال 🎈</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <div class="character">
+                <div class="character-animation">🦊</div>
+                <div class="speech-bubble">أهلاً بك يا بطل!</div>
+            </div>
+            
+            <div class="header">
+                <div class="score-box">
+                    <span class="star-icon">⭐</span>
+                    <span id="score">0</span>
+                    <span>نقطة</span>
+                </div>
+                <div class="level-box">
+                    <span class="level-icon">📚</span>
+                    <span id="level">1</span>
+                    <span>/10</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-icon">🤔</div>
+                <h2 id="question-text">السؤال هنا</h2>
+                <div class="question-image" id="question-image"></div>
+                <div id="options-container" class="options"></div>
+                <div id="feedback" class="feedback"></div>
+                <button id="next-btn" class="next-btn" style="display: none;">
+                    <span>➡️ السؤال التالي</span>
+                    <span class="btn-emoji">🎮</span>
+                </button>
+            </div>
+            
+            <div id="result" class="result"></div>
+            
+            <div class="footer-mascots">
+                <span>🐼</span> <span>🐧</span> <span>🐨</span> <span>🦁</span> <span>🐸</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
